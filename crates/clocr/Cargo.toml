@@ -1,0 +1,22 @@
+[package]
+name = "clocr"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Count code, comment, and blank lines by language"
+keywords = ["cloc", "tokei", "lines-of-code", "statistics"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+blake3.workspace = true
+crossbeam-channel.workspace = true
+ignore.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

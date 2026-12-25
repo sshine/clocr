@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/clocr",
+    "crates/clocr-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/sshine/clocr"
+
+[workspace.dependencies]
+clocr = { version = "0.1.0", path = "crates/clocr" }
+
+blake3 = { version = "1.5", default-features = false }
+clap = { version = "4.6", features = ["derive"] }
+crossbeam-channel = "0.5"
+ignore = "0.4"
+indicatif = { version = "0.18", default-features = false, features = ["unicode-width"] }
+mimalloc = "0.1.52"
+thiserror = "2.0"
+
+tempfile = "3"
+
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"

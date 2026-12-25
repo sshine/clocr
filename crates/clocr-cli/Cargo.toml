@@ -1,0 +1,24 @@
+[package]
+name = "clocr-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "统计目录下各语言的代码行、注释行与空行，类似 cloc"
+
+[[bin]]
+name = "clocr"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+clocr.workspace = true
+indicatif.workspace = true
+mimalloc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
