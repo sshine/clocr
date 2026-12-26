@@ -7,6 +7,7 @@ use crate::args::Args;
 use crate::progress::Progress;
 use clocr::{Error, Report, ReportOptions, ScanOptions, Scanner};
 
+#[cfg(not(target_env = "musl"))]
 #[global_allocator]
 static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 

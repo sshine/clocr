@@ -10,11 +10,14 @@ description = "统计目录下各语言的代码行、注释行与空行，类�
 [[bin]]
 name = "clocr"
 path = "src/main.rs"
+doc = false
 
 [dependencies]
 clap.workspace = true
 clocr.workspace = true
 indicatif.workspace = true
+
+[target.'cfg(not(target_env = "musl"))'.dependencies]
 mimalloc.workspace = true
 
 [dev-dependencies]

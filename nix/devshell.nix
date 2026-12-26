@@ -11,6 +11,7 @@
       devshells.default = {
         packages = [
           toolchain
+          pkgs.stdenv.cc
           config.treefmt.build.wrapper
           pkgs.cloc
           pkgs.git

@@ -43,18 +43,16 @@ check-version version:
         echo "tag {{version}} does not match crate version $crate" >&2; exit 1; \
     fi
 
-# Build the static release artifacts and their checksums into dist/
-dist version: (check-version version)
+# Build one static release artifact and its checksum into dist/
+dist target version: (check-version version)
     #!/usr/bin/env bash
     set -euo pipefail
-    rm -rf dist && mkdir -p dist
-    for target in {{release_targets}}; do
-        cargo build --release --locked --target "$target" -p clocr-cli
-        name="clocr-{{version}}-$target"
-        tar -czf "dist/$name.tar.gz" -C "target/$target/release" clocr
-        ( cd dist && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256" )
-    done
-    ls -1 dist
+    mkdir -p dist
+    cargo build --release --locked --target "{{target}}" -p clocr-cli
+    name="clocr-{{version}}-{{target}}"
+    tar -czf "dist/$name.tar.gz" -C "target/{{target}}/release" clocr
+    ( cd dist && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256" )
+    ls -l "dist/$name.tar.gz" "dist/$name.tar.gz.sha256"
 
 # Print the SRI hashes for a published release, if a binary Nix package is pinned later.
 release-hashes version:
